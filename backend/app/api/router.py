@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.routes import admin, auth, chat, documents, notifications, speech
+from app.api.routes import admin, auth, chat, documents, misconceptions, notifications, speech
 
 api_router = APIRouter()
 api_router.include_router(auth.router, prefix="/auth", tags=["auth"])
@@ -9,3 +9,5 @@ api_router.include_router(chat.router, prefix="/chat", tags=["chat"])
 api_router.include_router(speech.router, prefix="/speech", tags=["speech"])
 api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
 api_router.include_router(notifications.router, prefix="/ws", tags=["websockets"])
+api_router.include_router(misconceptions.router, prefix="/misconceptions", tags=["misconceptions"])
+

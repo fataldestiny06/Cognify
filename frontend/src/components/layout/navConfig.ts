@@ -1,4 +1,4 @@
-import { LayoutDashboard, Sparkles, Library, Users, Bell } from 'lucide-react'
+import { LayoutDashboard, Sparkles, Library, Users, Bell, Network, HelpCircle } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export type Role = 'student' | 'teacher' | 'admin'
@@ -23,6 +23,8 @@ const studentNav: NavSection[] = [
     group: 'LEARN',
     items: [
       { to: '/student', icon: LayoutDashboard, label: 'Dashboard', end: true },
+      { to: '/student/quiz', icon: HelpCircle, label: 'Diagnostic Quiz' },
+      { to: '/student/misconceptions', icon: Network, label: 'Misconceptions' },
       { to: '/student/assistant', icon: Sparkles, label: 'AI Assistant' },
       { to: '/student/library', icon: Library, label: 'Library' },
     ],
@@ -34,12 +36,16 @@ const teacherNav: NavSection[] = [
     group: 'DASHBOARD',
     items: [
       { to: '/teacher', icon: LayoutDashboard, label: 'Overview', end: true },
+      { to: '/teacher/quiz', icon: HelpCircle, label: 'Diagnostic Quiz' },
       { to: '/teacher/assistant', icon: Sparkles, label: 'AI Assistant' },
     ],
   },
   {
     group: 'CONTENT',
-    items: [{ to: '/teacher/library', icon: Library, label: 'Library' }],
+    items: [
+      { to: '/teacher/library', icon: Library, label: 'Library' },
+      { to: '/teacher/misconceptions', icon: Network, label: 'Misconceptions' },
+    ],
   },
 ]
 
@@ -48,6 +54,7 @@ const adminNav: NavSection[] = [
     group: 'DASHBOARD',
     items: [
       { to: '/admin', icon: LayoutDashboard, label: 'Overview', end: true },
+      { to: '/admin/quiz', icon: HelpCircle, label: 'Diagnostic Quiz' },
       { to: '/admin/library', icon: Library, label: 'Library' },
       { to: '/admin/assistant', icon: Sparkles, label: 'AI Assistant' },
     ],
@@ -55,6 +62,7 @@ const adminNav: NavSection[] = [
   {
     group: 'PLATFORM',
     items: [
+      { to: '/admin/misconceptions', icon: Network, label: 'Misconceptions' },
       { to: '/admin/users', icon: Users, label: 'User Management' },
       { to: '/admin/notifications', icon: Bell, label: 'Notification Status' },
     ],

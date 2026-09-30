@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { motion, type Variants } from 'framer-motion'
-import { ArrowRight, Library, Sparkles } from 'lucide-react'
+import { ArrowRight, Library, Sparkles, Network, HelpCircle } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import Card from '../../components/ui/Card'
 import { useAuthStore } from '../../store/authStore'
+
 
 const stagger: Variants = { animate: { transition: { staggerChildren: 0.05 } } }
 const fadeUp: Variants = {
@@ -28,6 +29,18 @@ export default function HomePage() {
   const firstName = user?.full_name.split(' ')[0] ?? 'there'
 
   const links: QuickLink[] = [
+    {
+      to: `${base}/quiz`,
+      icon: HelpCircle,
+      title: 'Diagnostic Math Quiz',
+      description: 'Take a diagnostic quiz with misconception-targeted distractors and AI placement chatbot.',
+    },
+    {
+      to: `${base}/misconceptions`,
+      icon: Network,
+      title: 'Misconception Graph',
+      description: 'Explore 45 mathematical misconceptions, diagnostic error patterns, and belief tracking.',
+    },
     {
       to: `${base}/assistant`,
       icon: Sparkles,

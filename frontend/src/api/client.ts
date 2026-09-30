@@ -266,6 +266,68 @@ export const speechApi = {
 
 // ── Admin ──
 
+// ── Misconceptions (Taxonomy & Graph) ──
+
+export const misconceptionsApi = {
+  list: (params?: { topic?: string; severity?: string; skip?: number; limit?: number }) => {
+    const qs = new URLSearchParams()
+    if (params?.topic) qs.set('topic', params.topic)
+    if (params?.severity) qs.set('severity', params.severity)
+    if (params?.skip != null) qs.set('skip', String(params.skip))
+    if (params?.limit != null) qs.set('limit', String(params.limit))
+    const query = qs.toString() ? `?${qs.toString()}` : ''
+    return api.get<import('../types').Misconception[]>(`/misconceptions${query}`)
+  },
+  get: (id: string) => api.get<import('../types').Misconception>(`/misconceptions/${id}`),
+  getRelated: (id: string) =>
+    api.get<import('../types').MisconceptionNeighbor[]>(`/misconceptions/${id}/related`),
+  search: (q: string, topic?: string) => {
+    const qs = new URLSearchParams({ q })
+    if (topic) qs.set('topic', topic)
+    return api.get<import('../types').Misconception[]>(`/misconceptions/search?${qs.toString()}`)
+  },
+  getTopics: () => api.get<string[]>('/misconceptions/topics'),
+  getStudentStates: (studentId: string) =>
+    api.get<import('../types').StudentMisconceptionState[]>(`/misconceptions/students/${studentId}`),
+  recordEvidence: (payload: {
+    student_id: string
+    misconception_id: string
+    observed_error: string
+    source_question_id?: string
+  }) => api.post<{ prior_belief: number; posterior_belief: number }>('/misconceptions/evidence', payload),
+  create: (payload: any) => api.post<import('../types').Misconception>('/misconceptions', payload),
+  diagnoseChat: (payload: {
+    problem_statement: string
+    correct_answer: string
+    student_answer: string
+    student_explanation: string
+    api_key?: string
+  }) =>
+    api.post<{
+      ai_response: string
+      matches_existing_id: string | null
+      confidence: number
+      placement_rationale?: string
+      proposed_new_misconception?: import('../types').Misconception
+    }>('/misconceptions/diagnose-chat', payload),
+  getSampleQuiz: () =>
+    api.get<
+      Array<{
+        id: string
+        topic: string
+        question_text: string
+        options: Array<{
+          key: string
+          text: string
+          is_correct: boolean
+          targets_misconception_id?: string
+          explanation?: string
+        }>
+        solution_explanation: string
+      }>
+    >('/misconceptions/quiz/sample'),
+}
+
 export const adminApi = {
   stats: () => api.get<AdminStatsResponse>('/admin/stats'),
   listUsers: (params?: {

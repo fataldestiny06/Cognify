@@ -1,0 +1,1759 @@
+[
+  {
+    "id": "M001",
+    "name": "Confuses percentage of with percentage more than",
+    "topic": "percentages",
+    "subtopic": "percentage_interpretation",
+    "description": "Student treats 'x% more than y' as simply 'x% of y', ignoring the base value y that must be added.",
+    "common_error_pattern": "Computes (P / 100) * Base instead of Base + (P / 100) * Base.",
+    "example": {
+      "problem_statement": "A store increases the price of a $150 jacket by 20%. What is the new price?",
+      "correct_answer": "$180 (150 + 0.20 * 150 = 150 + 30 = 180)",
+      "student_answer": "$30",
+      "explanation_of_flaw": "Calculated 20% of 150 (= 30) and reported the increase amount rather than the final price.",
+      "sample_distractor": "30"
+    },
+    "diagnostic_strategy": "Offer (P/100)*Base as an answer choice alongside Base*(1 + P/100).",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "percentages.increase",
+      "percentages.base_value"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M002",
+        "relation_type": "related_to",
+        "description": "Both involve misunderstanding reference bases in percentage changes."
+      },
+      {
+        "target_id": "M004",
+        "relation_type": "related_to",
+        "description": "Connected to compounding and additive percentage misconceptions."
+      }
+    ]
+  },
+  {
+    "id": "M002",
+    "name": "Base reversal in percentage change",
+    "topic": "percentages",
+    "subtopic": "percentage_change",
+    "description": "Student assumes that a decrease of x% followed by an increase of x% (or vice versa) restores the original quantity, failing to recognize the shift in reference base.",
+    "common_error_pattern": "Assumes Base * (1 - r) * (1 + r) == Base, believing +x% cancels -x%.",
+    "example": {
+      "problem_statement": "A stock price of $100 drops by 20% on Monday, then increases by 20% on Tuesday. What is its Tuesday closing price?",
+      "correct_answer": "$96 (100 * 0.80 = 80; 80 * 1.20 = 96)",
+      "student_answer": "$100",
+      "explanation_of_flaw": "Assumes +20% exactly offsets -20% because the student disregards that Tuesday's base is $80, not $100.",
+      "sample_distractor": "100"
+    },
+    "diagnostic_strategy": "Provide the original starting value as an attractive distractor in round-trip percentage change items.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "percentages.successive_change",
+      "percentages.base_shift"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M001",
+        "relation_type": "related_to",
+        "description": "Rooted in reference base confusion."
+      },
+      {
+        "target_id": "M004",
+        "relation_type": "special_case_of",
+        "description": "Instance of additive handling of successive percentages."
+      }
+    ]
+  },
+  {
+    "id": "M003",
+    "name": "Percentage point versus percent change confusion",
+    "topic": "percentages",
+    "subtopic": "percentage_comparison",
+    "description": "Student equates absolute difference in percentage points with relative percentage change.",
+    "common_error_pattern": "Computes (P2 - P1) instead of ((P2 - P1) / P1) * 100% when asked for percentage change.",
+    "example": {
+      "problem_statement": "An interest rate rises from 4% to 5%. By what percentage did the interest rate increase?",
+      "correct_answer": "25% (((5 - 4) / 4) * 100% = 25%)",
+      "student_answer": "1% (or 1 percentage point)",
+      "explanation_of_flaw": "Subtracted 4 from 5 to get 1, failing to compute the relative change against the original 4% base.",
+      "sample_distractor": "1%"
+    },
+    "diagnostic_strategy": "Ask for percent growth between two percentage figures, offering absolute difference (P2 - P1)% as a distractor.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "percentages.rate_of_change",
+      "statistics.percentage_points"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M001",
+        "relation_type": "related_to",
+        "description": "Conflates absolute difference with proportional change."
+      }
+    ]
+  },
+  {
+    "id": "M004",
+    "name": "Direct addition of successive percentage changes",
+    "topic": "percentages",
+    "subtopic": "compound_percentages",
+    "description": "Student calculates successive or compounded percentage changes by linearly adding or subtracting percentages.",
+    "common_error_pattern": "Calculates Overall% = P1 + P2 instead of (1 + P1)(1 + P2) - 1.",
+    "example": {
+      "problem_statement": "An item priced at $200 receives a 10% discount followed by an additional 20% discount. What is the total effective discount percentage?",
+      "correct_answer": "28% (0.90 * 0.80 = 0.72 -> 1 - 0.72 = 28%)",
+      "student_answer": "30%",
+      "explanation_of_flaw": "Directly added 10% + 20% = 30%, failing to account for the diminished intermediate base.",
+      "sample_distractor": "30%"
+    },
+    "diagnostic_strategy": "Design items with two sequential discounts or markups, including the linear sum P1 + P2 as a primary distractor.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "percentages.compound",
+      "percentages.discounts"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M002",
+        "relation_type": "generalization_of",
+        "description": "M002 is the special case where P2 = -P1."
+      }
+    ]
+  },
+  {
+    "id": "M005",
+    "name": "Incorrect denominator base in profit and loss calculations",
+    "topic": "percentages",
+    "subtopic": "commercial_arithmetic",
+    "description": "Student divides profit or loss by Selling Price (SP) rather than Cost Price (CP) when computing percentage profit/loss.",
+    "common_error_pattern": "Computes Profit% = (Profit / SP) * 100 instead of (Profit / CP) * 100.",
+    "example": {
+      "problem_statement": "An article bought for $80 is sold for $100. What is the profit percentage?",
+      "correct_answer": "25% ((20 / 80) * 100% = 25%)",
+      "student_answer": "20%",
+      "explanation_of_flaw": "Used the Selling Price ($100) as the base denominator: 20/100 = 20%.",
+      "sample_distractor": "20%"
+    },
+    "diagnostic_strategy": "Include (Profit / SP) * 100% among options in profit percentage problems.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "percentages.profit_loss",
+      "commercial_math.cost_price"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M001",
+        "relation_type": "related_to",
+        "description": "Failure to identify the initial reference base."
+      }
+    ]
+  },
+  {
+    "id": "M006",
+    "name": "Additive reasoning in proportional situations",
+    "topic": "ratios_and_proportions",
+    "subtopic": "proportional_reasoning",
+    "description": "Student applies additive difference rather than multiplicative scaling when finding equivalent ratios.",
+    "common_error_pattern": "If a/b = c/d, assumes d = b + (c - a) rather than d = b * (c / a).",
+    "example": {
+      "problem_statement": "To make paint, Sue mixes 2 cups of blue with 3 cups of yellow. If she now uses 6 cups of blue, how many cups of yellow does she need for the same shade?",
+      "correct_answer": "9 cups (Blue scaled by 3, so Yellow = 3 * 3 = 9)",
+      "student_answer": "7 cups",
+      "explanation_of_flaw": "Noticed blue increased by 4 (6 - 2 = 4) and added 4 to yellow (3 + 4 = 7).",
+      "sample_distractor": "7"
+    },
+    "diagnostic_strategy": "In proportion problems a:b = c:x, include b + (c - a) as a distractor.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "ratios.equivalent_ratios",
+      "proportions.multiplicative_thinking"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M010",
+        "relation_type": "related_to",
+        "description": "Both distort consistent proportional scaling."
+      }
+    ]
+  },
+  {
+    "id": "M007",
+    "name": "Confuses part-to-part ratio with part-to-whole fraction",
+    "topic": "ratios_and_proportions",
+    "subtopic": "ratio_interpretation",
+    "description": "Student interprets a part-to-part ratio a:b as the fraction a/b of the entire whole, rather than a/(a+b).",
+    "common_error_pattern": "Represents the proportion of category A as A / B instead of A / (A + B).",
+    "example": {
+      "problem_statement": "In a club, the ratio of boys to girls is 3:5. What fraction of the club members are boys?",
+      "correct_answer": "3/8 (Boys / Total = 3 / (3 + 5) = 3/8)",
+      "student_answer": "3/5",
+      "explanation_of_flaw": "Took the second ratio term (girls) as the whole denominator instead of total members.",
+      "sample_distractor": "3/5"
+    },
+    "diagnostic_strategy": "Ask for the fractional part of a total given a:b, offering a/b as a prominent distractor.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "ratios.part_to_whole",
+      "fractions.representation"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M011",
+        "relation_type": "related_to",
+        "description": "Connects to structural misunderstandings of fraction wholes."
+      }
+    ]
+  },
+  {
+    "id": "M008",
+    "name": "Direct proportion assumed for inverse proportion",
+    "topic": "ratios_and_proportions",
+    "subtopic": "inverse_proportions",
+    "description": "Student treats inversely proportional quantities (e.g., workers and time, speed and time) as directly proportional.",
+    "common_error_pattern": "Calculates y2 = y1 * (x2 / x1) instead of y2 = y1 * (x1 / x2).",
+    "example": {
+      "problem_statement": "If 4 workers can pave a road in 6 days, how many days will 8 workers take working at the same rate?",
+      "correct_answer": "3 days (4 * 6 = 24 worker-days; 24 / 8 = 3 days)",
+      "student_answer": "12 days",
+      "explanation_of_flaw": "Doubled the days because the number of workers doubled, expecting direct proportionality.",
+      "sample_distractor": "12"
+    },
+    "diagnostic_strategy": "In work-rate or speed-time problems, offer direct cross-multiplication result as a distractor.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "proportions.inverse_variation",
+      "arithmetic.work_and_time"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M006",
+        "relation_type": "related_to",
+        "description": "Failure to analyze the mathematical dependency structure."
+      }
+    ]
+  },
+  {
+    "id": "M009",
+    "name": "Inverting terms in unit rate calculation",
+    "topic": "ratios_and_proportions",
+    "subtopic": "unit_rates",
+    "description": "Student divides denominator by numerator (or vice versa) regardless of the target unit specified.",
+    "common_error_pattern": "Computes Quantity_B / Quantity_A when asked for Rate of A per unit of B.",
+    "example": {
+      "problem_statement": "A car travels 300 miles using 10 gallons of fuel. What is its fuel efficiency in miles per gallon?",
+      "correct_answer": "30 miles per gallon (300 / 10 = 30)",
+      "student_answer": "0.033 miles per gallon (or gallons per mile)",
+      "explanation_of_flaw": "Divided gallons (10) by miles (300), producing gallons per mile rather than miles per gallon.",
+      "sample_distractor": "0.033"
+    },
+    "diagnostic_strategy": "Provide both y/x and x/y among answer choices for unit rate questions.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "ratios.unit_rate",
+      "dimensional_analysis"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M007",
+        "relation_type": "related_to",
+        "description": "Misidentifying the referent and target quantities."
+      }
+    ]
+  },
+  {
+    "id": "M010",
+    "name": "Failure to scale common term in compound ratios",
+    "topic": "ratios_and_proportions",
+    "subtopic": "compound_ratios",
+    "description": "When joining two ratios A:B and B:C, student concatenates or adds terms without normalizing the shared term B to a common multiple.",
+    "common_error_pattern": "Combines A:B and B:C directly as A:B:C without multiplying by scaling factors.",
+    "example": {
+      "problem_statement": "If A:B = 2:3 and B:C = 4:5, find the ratio A:C.",
+      "correct_answer": "8:15 (A:B = 8:12, B:C = 12:15, so A:C = 8:15)",
+      "student_answer": "2:5",
+      "explanation_of_flaw": "Combined A from the first ratio and C from the second ratio without equating B (3 vs 4).",
+      "sample_distractor": "2:5"
+    },
+    "diagnostic_strategy": "In compound ratio questions where shared term has different values, provide the unnormalized ratio as a distractor.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "ratios.compound_ratios",
+      "arithmetic.least_common_multiple"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M006",
+        "relation_type": "related_to",
+        "description": "Neglecting consistent proportional scaling."
+      }
+    ]
+  },
+  {
+    "id": "M011",
+    "name": "Independent numerator-denominator addition",
+    "topic": "fractions",
+    "subtopic": "fraction_addition",
+    "description": "Student adds numerators together and denominators together when adding fractions with unlike denominators.",
+    "common_error_pattern": "Computes a/b + c/d = (a + c) / (b + d).",
+    "example": {
+      "problem_statement": "Evaluate: 1/2 + 1/3",
+      "correct_answer": "5/6 (3/6 + 2/6 = 5/6)",
+      "student_answer": "2/5",
+      "explanation_of_flaw": "Added numerators 1 + 1 = 2 and denominators 2 + 3 = 5.",
+      "sample_distractor": "2/5"
+    },
+    "diagnostic_strategy": "Always include (a+c)/(b+d) as a distractor option in fraction addition problems.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "fractions.addition",
+      "fractions.common_denominator"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M015",
+        "relation_type": "related_to",
+        "description": "Treating numerator and denominator as isolated whole integers."
+      },
+      {
+        "target_id": "M016",
+        "relation_type": "related_to",
+        "description": "Fraction arithmetic component-wise error."
+      }
+    ]
+  },
+  {
+    "id": "M012",
+    "name": "Inverting wrong operand in fraction division",
+    "topic": "fractions",
+    "subtopic": "fraction_division",
+    "description": "Student inverts the dividend instead of the divisor, or inverts both fractions, when executing fraction division.",
+    "common_error_pattern": "Computes (a/b) / (c/d) as (b/a) * (c/d) or (b/a) * (d/c).",
+    "example": {
+      "problem_statement": "Evaluate: (2/3) \u00f7 (4/5)",
+      "correct_answer": "5/6 ((2/3) * (5/4) = 10/12 = 5/6)",
+      "student_answer": "6/5 (or 1.2)",
+      "explanation_of_flaw": "Inverted the first fraction instead of the second: (3/2) * (4/5) = 12/10 = 6/5.",
+      "sample_distractor": "6/5"
+    },
+    "diagnostic_strategy": "Include the reciprocal of the correct quotient as an option in fraction division tasks.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "fractions.division",
+      "fractions.reciprocal"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M013",
+        "relation_type": "related_to",
+        "description": "Rote procedural confusion in fraction operations."
+      }
+    ]
+  },
+  {
+    "id": "M013",
+    "name": "Cross-multiplication misapplied to fraction multiplication",
+    "topic": "fractions",
+    "subtopic": "fraction_multiplication",
+    "description": "Student cross-multiplies numerators and denominators when multiplying two fractions instead of multiplying straight across.",
+    "common_error_pattern": "Computes (a/b) * (c/d) as (a*d) / (b*c).",
+    "example": {
+      "problem_statement": "Evaluate: (2/3) * (5/7)",
+      "correct_answer": "10/21 ((2 * 5) / (3 * 7) = 10/21)",
+      "student_answer": "14/15",
+      "explanation_of_flaw": "Cross-multiplied 2 * 7 = 14 and 3 * 5 = 15, confusing multiplication with equation solving.",
+      "sample_distractor": "14/15"
+    },
+    "diagnostic_strategy": "Include (a*d)/(b*c) among choices for fraction multiplication questions.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "fractions.multiplication",
+      "algebra.cross_multiplication"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M012",
+        "relation_type": "related_to",
+        "description": "Algorithmic interference between division and multiplication procedures."
+      }
+    ]
+  },
+  {
+    "id": "M014",
+    "name": "Whole number magnitude heuristic applied to fractions",
+    "topic": "fractions",
+    "subtopic": "fraction_comparison",
+    "description": "Student judges fraction magnitude solely by the size of the denominator or numerator as standalone whole numbers.",
+    "common_error_pattern": "Concludes 1/b > 1/a whenever b > a (e.g. 1/8 > 1/4 because 8 > 4).",
+    "example": {
+      "problem_statement": "Which fraction is larger: 1/4 or 1/8?",
+      "correct_answer": "1/4",
+      "student_answer": "1/8",
+      "explanation_of_flaw": "Believes 1/8 is greater because 8 is larger than 4, ignoring that larger denominators divide the whole into smaller pieces.",
+      "sample_distractor": "1/8"
+    },
+    "diagnostic_strategy": "Ask students to order unit fractions or compare fractions where the larger denominator belongs to the smaller fraction.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "fractions.magnitude",
+      "fractions.unit_fractions"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M043",
+        "relation_type": "analogous_to",
+        "description": "Analogous to the decimal length heuristic in basic arithmetic."
+      }
+    ]
+  },
+  {
+    "id": "M015",
+    "name": "Simplification by subtraction rather than division",
+    "topic": "fractions",
+    "subtopic": "fraction_simplification",
+    "description": "Student attempts to simplify or reduce a fraction by subtracting equal quantities from numerator and denominator.",
+    "common_error_pattern": "Reduces a/b by writing (a - k) / (b - k).",
+    "example": {
+      "problem_statement": "Simplify the fraction 4/6 to lowest terms.",
+      "correct_answer": "2/3 (Divide numerator and denominator by 2)",
+      "student_answer": "2/4 (or 3/5)",
+      "explanation_of_flaw": "Subtracted 2 from both numerator and denominator (4 - 2 = 2; 6 - 2 = 4) instead of dividing by 2.",
+      "sample_distractor": "2/4"
+    },
+    "diagnostic_strategy": "In simplification questions, provide (num - k)/(den - k) as an option.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "fractions.equivalent_fractions",
+      "fractions.simplification"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M006",
+        "relation_type": "related_to",
+        "description": "Substitutes additive operations where multiplicative scaling is required."
+      },
+      {
+        "target_id": "M024",
+        "relation_type": "related_to",
+        "description": "Related to illegal cancellation in algebraic expressions."
+      }
+    ]
+  },
+  {
+    "id": "M016",
+    "name": "Mixed number component-wise multiplication",
+    "topic": "fractions",
+    "subtopic": "mixed_numbers",
+    "description": "Student multiplies the integer parts and fraction parts of mixed numbers independently, omitting cross terms.",
+    "common_error_pattern": "(A + a/b) * (C + c/d) calculated as (A*C) + (a*c / b*d).",
+    "example": {
+      "problem_statement": "Calculate: 2 1/2 * 3 1/2",
+      "correct_answer": "8 3/4 ((5/2) * (7/2) = 35/4 = 8 3/4)",
+      "student_answer": "6 1/4",
+      "explanation_of_flaw": "Multiplied 2 * 3 = 6 and 1/2 * 1/2 = 1/4, failing to distribute cross-terms (2 * 1/2 and 3 * 1/2).",
+      "sample_distractor": "6 1/4"
+    },
+    "diagnostic_strategy": "Test mixed number multiplication, providing the product of whole parts plus product of fractions as distractor.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "fractions.mixed_numbers",
+      "algebra.distributive_property"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M018",
+        "relation_type": "related_to",
+        "description": "Failure to apply full distributive property over binomial addition."
+      }
+    ]
+  },
+  {
+    "id": "M017",
+    "name": "Sign change omission during term transposition",
+    "topic": "linear_equations",
+    "subtopic": "equation_solving",
+    "description": "Student moves an additive or subtractive term across the equals sign without reversing its sign.",
+    "common_error_pattern": "Transforms x + a = b into x = b + a.",
+    "example": {
+      "problem_statement": "Solve for x: x + 7 = 15",
+      "correct_answer": "x = 8 (x = 15 - 7)",
+      "student_answer": "x = 22",
+      "explanation_of_flaw": "Transposed +7 to the right side without changing sign, computing 15 + 7 = 22.",
+      "sample_distractor": "22"
+    },
+    "diagnostic_strategy": "In single-step and two-step linear equations, include solutions computed without sign inversion.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "equations.transposition",
+      "equations.inverse_operations"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M019",
+        "relation_type": "related_to",
+        "description": "Violates balanced equality transformations across equations."
+      },
+      {
+        "target_id": "M020",
+        "relation_type": "related_to",
+        "description": "Connected to misunderstanding the equals sign as an equivalence relation."
+      }
+    ]
+  },
+  {
+    "id": "M018",
+    "name": "Incomplete distribution of coefficient across parentheses",
+    "topic": "linear_equations",
+    "subtopic": "distributive_law",
+    "description": "Student multiplies the coefficient by only the first term inside parentheses, leaving subsequent terms unmultiplied.",
+    "common_error_pattern": "Expands a(x + b) as ax + b instead of ax + ab.",
+    "example": {
+      "problem_statement": "Solve for x: 3(x + 4) = 24",
+      "correct_answer": "x = 4 (3x + 12 = 24 -> 3x = 12 -> x = 4)",
+      "student_answer": "x = 6.67 (or 20/3)",
+      "explanation_of_flaw": "Distributed 3 to x but not to 4: 3x + 4 = 24 -> 3x = 20 -> x = 20/3.",
+      "sample_distractor": "20/3"
+    },
+    "diagnostic_strategy": "Include results derived from ax + b = c in equations involving a(x + b) = c.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.distributive_law",
+      "equations.simplification"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M021",
+        "relation_type": "related_to",
+        "description": "Distribution omission with negative signs."
+      },
+      {
+        "target_id": "M023",
+        "relation_type": "related_to",
+        "description": "Analogous expansion error with exponents."
+      }
+    ]
+  },
+  {
+    "id": "M019",
+    "name": "Dividing only one term when isolating variable",
+    "topic": "linear_equations",
+    "subtopic": "equation_solving",
+    "description": "When dividing both sides of an equation by a coefficient, student divides only the variable term or only the right side, failing to divide all terms.",
+    "common_error_pattern": "Divides 2x + 6 = 10 by 2 as x + 6 = 5 or 2x + 3 = 5.",
+    "example": {
+      "problem_statement": "Solve for x: 2x + 6 = 14",
+      "correct_answer": "x = 4 (2x = 8 -> x = 4)",
+      "student_answer": "x = 1",
+      "explanation_of_flaw": "Divided the right side and 2x by 2 but left 6 intact: x + 6 = 7 -> x = 1.",
+      "sample_distractor": "1"
+    },
+    "diagnostic_strategy": "Design multi-term linear equations with distractors where constant terms bypass coefficient division.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "equations.balance_method",
+      "algebra.division_property_equality"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M017",
+        "relation_type": "related_to",
+        "description": "Asymmetric transformation of algebraic equations."
+      }
+    ]
+  },
+  {
+    "id": "M020",
+    "name": "Operational view of the equals sign",
+    "topic": "linear_equations",
+    "subtopic": "algebraic_thinking",
+    "description": "Student interprets '=' strictly as an instruction to 'calculate the answer' rather than a statement of equivalence between two balanced expressions.",
+    "common_error_pattern": "Cannot parse or solve equations with operations on both sides (e.g. 5 + 3 = x + 2).",
+    "example": {
+      "problem_statement": "Find the missing number: 8 + 4 = [ ? ] + 5",
+      "correct_answer": "7 (12 = 7 + 5)",
+      "student_answer": "12 (or 17)",
+      "explanation_of_flaw": "Calculated 8 + 4 = 12 and immediately wrote 12 in the blank, treating '=' as 'perform 8 + 4'.",
+      "sample_distractor": "12"
+    },
+    "diagnostic_strategy": "Place expressions on both sides of the equals sign with a missing value on the right or left operand.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.relational_thinking",
+      "equations.equivalence"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M017",
+        "relation_type": "prerequisite_gap",
+        "description": "Failure to see equivalence leads to arbitrary transposition errors."
+      }
+    ]
+  },
+  {
+    "id": "M021",
+    "name": "Negative sign misdistribution over parentheses",
+    "topic": "linear_equations",
+    "subtopic": "negative_signs",
+    "description": "Student fails to change the sign of subsequent negative terms when distributing a leading negative sign across parentheses.",
+    "common_error_pattern": "Expands -(x - a) as -x - a instead of -x + a.",
+    "example": {
+      "problem_statement": "Simplify: 10 - (x - 4)",
+      "correct_answer": "14 - x (10 - x + 4 = 14 - x)",
+      "student_answer": "6 - x",
+      "explanation_of_flaw": "Distributed negative to x but did not invert -4: computed 10 - x - 4 = 6 - x.",
+      "sample_distractor": "6 - x"
+    },
+    "diagnostic_strategy": "Include expression simplification items with leading minus signs preceding expressions containing subtraction.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.negative_numbers",
+      "algebra.distributive_property"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M018",
+        "relation_type": "special_case_of",
+        "description": "Specific case of incomplete distribution where the coefficient is -1."
+      }
+    ]
+  },
+  {
+    "id": "M022",
+    "name": "Disregarding unitary coefficient of variables",
+    "topic": "linear_equations",
+    "subtopic": "variable_representation",
+    "description": "Student treats solitary variables like x or -x as having a coefficient of 0, or overlooks that -x equals (-1)*x.",
+    "common_error_pattern": "In equation 5 - x = 2, concludes x = -3 or ignores coefficient -1.",
+    "example": {
+      "problem_statement": "Solve for x: 5 - x = 12",
+      "correct_answer": "x = -7 (-x = 7 -> x = -7)",
+      "student_answer": "x = 7",
+      "explanation_of_flaw": "Dropped the negative sign attached to x when subtracting 5 from both sides, treating -x as x.",
+      "sample_distractor": "7"
+    },
+    "diagnostic_strategy": "Provide linear equations where isolating x yields -x = c.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.coefficients",
+      "equations.one_variable"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M021",
+        "relation_type": "related_to",
+        "description": "Interactions between negative signs and algebraic variables."
+      }
+    ]
+  },
+  {
+    "id": "M023",
+    "name": "Exponent distribution over addition",
+    "topic": "algebra",
+    "subtopic": "polynomial_identities",
+    "description": "Student distributes powers across addition or subtraction, assuming the power of a sum equals the sum of powers.",
+    "common_error_pattern": "Claims (a + b)^2 = a^2 + b^2, omitting the 2ab cross-term.",
+    "example": {
+      "problem_statement": "Expand: (x + 3)^2",
+      "correct_answer": "x^2 + 6x + 9",
+      "student_answer": "x^2 + 9",
+      "explanation_of_flaw": "Squared x and 3 independently, omitting the middle product term 2*x*3 = 6x.",
+      "sample_distractor": "x^2 + 9"
+    },
+    "diagnostic_strategy": "In binomial squaring problems, always offer a^2 + b^2 as a prominent distractor.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.polynomials",
+      "algebra.binomial_expansion"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M018",
+        "relation_type": "analogous_to",
+        "description": "Omitting cross-terms under functional operations."
+      },
+      {
+        "target_id": "M025",
+        "relation_type": "related_to",
+        "description": "Rules of exponents confusion."
+      }
+    ]
+  },
+  {
+    "id": "M024",
+    "name": "Inappropriate cancellation of terms in rational expressions",
+    "topic": "algebra",
+    "subtopic": "rational_expressions",
+    "description": "Student cancels identical terms across numerator and denominator that are linked by addition/subtraction rather than multiplication.",
+    "common_error_pattern": "Cancels x in (x + y) / x to conclude y, or cancels 2 in (x + 2) / 2 to get x.",
+    "example": {
+      "problem_statement": "Simplify: (x + 6) / 2",
+      "correct_answer": "(x / 2) + 3",
+      "student_answer": "x + 3",
+      "explanation_of_flaw": "Divided 6 by 2 to get 3, but cancelled out the 2 from the entire fraction without dividing x by 2.",
+      "sample_distractor": "x + 3"
+    },
+    "diagnostic_strategy": "Present rational expressions with a common factor in only one term of the numerator.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.rational_expressions",
+      "fractions.simplification"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M015",
+        "relation_type": "generalization_of",
+        "description": "Extends illegal arithmetic reduction into symbolic algebra."
+      },
+      {
+        "target_id": "M019",
+        "relation_type": "related_to",
+        "description": "Dividing selective terms rather than the whole expression."
+      }
+    ]
+  },
+  {
+    "id": "M025",
+    "name": "Multiplying exponents when multiplying powers with identical bases",
+    "topic": "algebra",
+    "subtopic": "laws_of_exponents",
+    "description": "Student multiplies exponents instead of adding them when multiplying terms with the same base.",
+    "common_error_pattern": "Computes (x^a) * (x^b) = x^(a*b) instead of x^(a+b).",
+    "example": {
+      "problem_statement": "Simplify: x^2 * x^3",
+      "correct_answer": "x^5 (x^(2 + 3) = x^5)",
+      "student_answer": "x^6",
+      "explanation_of_flaw": "Multiplied exponents 2 * 3 = 6 instead of adding 2 + 3 = 5.",
+      "sample_distractor": "x^6"
+    },
+    "diagnostic_strategy": "Offer x^(a*b) as a distractor for base-matching exponent multiplication problems.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.exponents",
+      "algebra.product_of_powers"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M023",
+        "relation_type": "related_to",
+        "description": "Exponents law rule confusion."
+      }
+    ]
+  },
+  {
+    "id": "M026",
+    "name": "Variable treated as a shorthand label rather than variable quantity",
+    "topic": "algebra",
+    "subtopic": "variables_and_expressions",
+    "description": "Student uses algebraic letters as static labels for physical objects (e.g. 'p' for professor, 's' for student) leading to reversed equations (the classic Student-Professor problem).",
+    "common_error_pattern": "Writes 6s = p for 'there are 6 students for every professor' instead of s = 6p.",
+    "example": {
+      "problem_statement": "Write an equation: 'At a college, there are 6 students for every 1 professor.' Let S = number of students and P = number of professors.",
+      "correct_answer": "S = 6P",
+      "student_answer": "6S = P (or 6S = 1P)",
+      "explanation_of_flaw": "Placed 6 adjacent to S because '6' and 'students' appear together in the text, treating S as a unit label instead of a count.",
+      "sample_distractor": "6S = P"
+    },
+    "diagnostic_strategy": "Use relational word problems mapping discrete counts between two groups, providing the inverted equation.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.variable_definition",
+      "algebra.modeling"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M006",
+        "relation_type": "related_to",
+        "description": "Ratios and algebraic variable mapping confusion."
+      }
+    ]
+  },
+  {
+    "id": "M027",
+    "name": "Negative base exponentiation precedence confusion",
+    "topic": "algebra",
+    "subtopic": "negative_exponents",
+    "description": "Student conflates -x^2 with (-x)^2, assuming a leading negative sign is always encompassed inside the exponent base.",
+    "common_error_pattern": "Evaluates -3^2 as +9 instead of -9.",
+    "example": {
+      "problem_statement": "Evaluate: -4^2",
+      "correct_answer": "-16 (-(4^2) = -16)",
+      "student_answer": "16",
+      "explanation_of_flaw": "Squared the negative sign along with the 4, treating -4^2 as (-4)^2.",
+      "sample_distractor": "16"
+    },
+    "diagnostic_strategy": "Ask students to evaluate -a^2 with positive integer a, providing +a^2 as a distractor.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.order_of_operations",
+      "algebra.exponents"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M040",
+        "relation_type": "related_to",
+        "description": "Order of operations precedence between unary minus and exponents."
+      }
+    ]
+  },
+  {
+    "id": "M028",
+    "name": "Linear scaling assumed for quadratic functions",
+    "topic": "algebra",
+    "subtopic": "quadratic_relationships",
+    "description": "Student assumes that doubling or tripling the input variable of a quadratic function doubles or triples the output.",
+    "common_error_pattern": "Assumes f(kx) = k * f(x) for quadratic f(x) = c * x^2.",
+    "example": {
+      "problem_statement": "If the side length of a square is doubled from 3 cm to 6 cm, by what factor does its area increase?",
+      "correct_answer": "4 times (Area scales with side^2: 2^2 = 4)",
+      "student_answer": "2 times (doubles)",
+      "explanation_of_flaw": "Assumed linear scaling: doubling side length doubles area.",
+      "sample_distractor": "2"
+    },
+    "diagnostic_strategy": "In geometric scaling problems (area vs side length), offer the linear scale factor k as a distractor.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "algebra.quadratics",
+      "geometry.area_scaling"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M006",
+        "relation_type": "related_to",
+        "description": "Overgeneralizing simple linear proportionality."
+      }
+    ]
+  },
+  {
+    "id": "M029",
+    "name": "Gambler's fallacy and law of averages misattribution",
+    "topic": "probability",
+    "subtopic": "independent_events",
+    "description": "Student believes that past outcomes in a series of independent random events influence the probability of the next event (e.g. tails is 'due').",
+    "common_error_pattern": "Increases subjective probability of an event after a run of opposing independent outcomes.",
+    "example": {
+      "problem_statement": "A fair coin has landed on Heads 5 times in a row. What is the probability that the 6th flip lands on Heads?",
+      "correct_answer": "1/2 (0.50)",
+      "student_answer": "Less than 1/2 (e.g. 1/6 or says Tails is more likely)",
+      "explanation_of_flaw": "Believes the coin has memory and must self-correct to maintain a 50/50 balance.",
+      "sample_distractor": "1/6"
+    },
+    "diagnostic_strategy": "Present a long streak of identical independent outcomes and ask for the probability of the next trial.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "probability.independence",
+      "probability.coin_toss"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M032",
+        "relation_type": "related_to",
+        "description": "Biased conceptual models of randomness."
+      }
+    ]
+  },
+  {
+    "id": "M030",
+    "name": "Conjunction fallacy in compound events",
+    "topic": "probability",
+    "subtopic": "compound_probability",
+    "description": "Student judges the intersection of two events A and B as more probable than one of the individual constituent events.",
+    "common_error_pattern": "Estimates P(A and B) > P(A) or P(A and B) > P(B).",
+    "example": {
+      "problem_statement": "In a group of 100 students, 60 study Math, and 40 study both Math and Physics. Which event is more likely for a randomly chosen student: (A) Studies Math, or (B) Studies both Math and Physics?",
+      "correct_answer": "(A) Studies Math (60% vs 40%)",
+      "student_answer": "(B) Studies both Math and Physics",
+      "explanation_of_flaw": "Violates the fundamental rule that the probability of a conjunction cannot exceed the probability of its constituent sub-events.",
+      "sample_distractor": "Both Math and Physics"
+    },
+    "diagnostic_strategy": "Compare probabilities of subset event A\u2229B against parent set event A in realistic aptitude contexts.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "probability.conjunction",
+      "set_theory.intersections"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M034",
+        "relation_type": "related_to",
+        "description": "Misinterpreting conditional and compound probabilities."
+      }
+    ]
+  },
+  {
+    "id": "M031",
+    "name": "Ignoring sampling without replacement",
+    "topic": "probability",
+    "subtopic": "conditional_probability",
+    "description": "Student calculates sequential event probabilities using static original totals, failing to decrement sample space after items are drawn without replacement.",
+    "common_error_pattern": "Calculates P(second draw) using denominator N instead of N - 1.",
+    "example": {
+      "problem_statement": "A bag contains 5 red balls and 5 blue balls. Two balls are drawn without replacement. What is the probability that both are red?",
+      "correct_answer": "2/9 ((5/10) * (4/9) = 20/90 = 2/9)",
+      "student_answer": "1/4",
+      "explanation_of_flaw": "Assumed replacement: computed (5/10) * (5/10) = 25/100 = 1/4.",
+      "sample_distractor": "1/4"
+    },
+    "diagnostic_strategy": "In non-replacement drawing questions, include the with-replacement product as a primary distractor.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "probability.sampling_without_replacement",
+      "probability.dependent_events"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M029",
+        "relation_type": "related_to",
+        "description": "Failure to track evolving state across sequential trials."
+      }
+    ]
+  },
+  {
+    "id": "M032",
+    "name": "Equiprobability bias across unequal combinatorial outcomes",
+    "topic": "probability",
+    "subtopic": "sample_spaces",
+    "description": "Student assumes that every possible composite outcome in an experiment has equal probability simply because it is an outcome.",
+    "common_error_pattern": "Treats composite sums (like rolling a sum of 2 vs sum of 7 on two dice) as equally likely (1/11 each).",
+    "example": {
+      "problem_statement": "Two standard 6-sided dice are rolled. What is the probability of rolling a sum of 2 compared to rolling a sum of 7?",
+      "correct_answer": "Sum of 7 is 6 times more likely (6/36 vs 1/36)",
+      "student_answer": "Both have the same probability (1/11)",
+      "explanation_of_flaw": "Counted 11 possible sums (2 through 12) and assumed each occurs with identical 1/11 probability.",
+      "sample_distractor": "Equal probability"
+    },
+    "diagnostic_strategy": "Ask students to evaluate or rank probabilities of multi-die sums or permutation outcomes.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "probability.combinatorics",
+      "probability.sample_space"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M030",
+        "relation_type": "related_to",
+        "description": "Failure to analyze underlying combinatorial sample spaces."
+      }
+    ]
+  },
+  {
+    "id": "M033",
+    "name": "Confuses probability with odds ratio",
+    "topic": "probability",
+    "subtopic": "odds_vs_probability",
+    "description": "Student equates odds in favor a:b with probability a/b, confusing the favorable-to-unfavorable ratio with favorable-to-total ratio.",
+    "common_error_pattern": "Calculates P(E) = a / b instead of a / (a + b) when given odds a:b.",
+    "example": {
+      "problem_statement": "The odds in favor of a team winning are 3:5. What is the probability that the team wins?",
+      "correct_answer": "3/8 (3 / (3 + 5) = 3/8 = 0.375)",
+      "student_answer": "3/5 (or 0.60)",
+      "explanation_of_flaw": "Used the unfavorable count (5) as total denominator instead of adding 3 + 5 = 8.",
+      "sample_distractor": "3/5"
+    },
+    "diagnostic_strategy": "In odds-to-probability conversion items, provide a/b alongside a/(a+b).",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "probability.odds",
+      "ratios.part_to_whole"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M007",
+        "relation_type": "analogous_to",
+        "description": "Identical mathematical structure to part-to-part vs part-to-whole ratio confusion."
+      }
+    ]
+  },
+  {
+    "id": "M034",
+    "name": "Conditionality reversal (Prosecutor's fallacy)",
+    "topic": "probability",
+    "subtopic": "bayes_theorem",
+    "description": "Student assumes that conditional probability P(A|B) is symmetric and interchangeable with P(B|A).",
+    "common_error_pattern": "Equates P(Positive Test | Disease) with P(Disease | Positive Test).",
+    "example": {
+      "problem_statement": "A medical test is 99% accurate when a disease is present (P(Pos|Disease) = 0.99). The disease is rare, affecting 1 in 10,000 people. Does a positive test result mean a 99% probability of having the disease?",
+      "correct_answer": "No, P(Disease|Pos) is approximately 1% due to the low base rate.",
+      "student_answer": "Yes, exactly 99%",
+      "explanation_of_flaw": "Reversed the conditioning event, confusing P(Positive|Disease) with P(Disease|Positive).",
+      "sample_distractor": "99%"
+    },
+    "diagnostic_strategy": "Present Bayes theorem situations with unequal marginal base rates, offering the sensitivity as P(Disease|Positive).",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "probability.bayes_rule",
+      "probability.conditional"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M030",
+        "relation_type": "related_to",
+        "description": "Misconceptions in conditional inference."
+      }
+    ]
+  },
+  {
+    "id": "M035",
+    "name": "Premature pattern termination in sequences",
+    "topic": "number_series",
+    "subtopic": "pattern_recognition",
+    "description": "Student identifies a candidate rule using only the first two terms and extrapolates without verifying against subsequent terms.",
+    "common_error_pattern": "Guesses rule from (T1, T2) and immediately predicts T_next without checking T3, T4.",
+    "example": {
+      "problem_statement": "Find the next number in the series: 2, 4, 8, 14, 22, ...",
+      "correct_answer": "32 (Differences are +2, +4, +6, +8, so next difference is +10 -> 22 + 10 = 32)",
+      "student_answer": "16 (or predicts power of 2)",
+      "explanation_of_flaw": "Saw 2, 4 and immediately assumed doubling (geometric x2) without checking that 8 -> 14 is not x2.",
+      "sample_distractor": "16"
+    },
+    "diagnostic_strategy": "Design series that start with numbers suggestive of powers of 2 or squares, but follow second-difference polynomial rules.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "series.difference_method",
+      "inductive_reasoning"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M036",
+        "relation_type": "related_to",
+        "description": "Conflating arithmetic and non-arithmetic sequences."
+      },
+      {
+        "target_id": "M039",
+        "relation_type": "related_to",
+        "description": "Failure to analyze higher order differences."
+      }
+    ]
+  },
+  {
+    "id": "M036",
+    "name": "Assuming constant arithmetic difference for geometric sequences",
+    "topic": "number_series",
+    "subtopic": "geometric_progressions",
+    "description": "Student forces an additive difference onto a multiplicative/geometric sequence by taking only the most recent difference.",
+    "common_error_pattern": "Predicts T_{n+1} = T_n + (T_n - T_{n-1}) for a geometric progression.",
+    "example": {
+      "problem_statement": "Find the next number in the sequence: 3, 6, 12, 24, ...",
+      "correct_answer": "48 (Ratio is *2: 24 * 2 = 48)",
+      "student_answer": "36",
+      "explanation_of_flaw": "Took the difference between the last two terms (24 - 12 = 12) and added it to 24 (24 + 12 = 36).",
+      "sample_distractor": "36"
+    },
+    "diagnostic_strategy": "In geometric progression items, provide T_n + (T_n - T_{n-1}) as an answer choice.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "series.geometric",
+      "series.common_ratio"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M006",
+        "relation_type": "analogous_to",
+        "description": "Defaulting to additive thinking over multiplicative models."
+      }
+    ]
+  },
+  {
+    "id": "M037",
+    "name": "Confuses term value with term position index",
+    "topic": "number_series",
+    "subtopic": "nth_term_formulas",
+    "description": "Student substitutes the numerical value of a term into sequence formulas where the index position n belongs, or vice versa.",
+    "common_error_pattern": "Substitutes T_n for n in an explicit arithmetic formula a_n = a_1 + (n - 1)d.",
+    "example": {
+      "problem_statement": "The nth term of an arithmetic progression is given by a_n = 3n + 2. Which term is equal to 29?",
+      "correct_answer": "The 9th term (3n + 2 = 29 -> 3n = 27 -> n = 9)",
+      "student_answer": "The 89th term",
+      "explanation_of_flaw": "Plugged 29 in for n instead of equating a_n to 29: computed 3(29) + 2 = 87 + 2 = 89.",
+      "sample_distractor": "89"
+    },
+    "diagnostic_strategy": "Ask for the index of a given value in an explicit sequence, providing f(Value) as an option.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "series.nth_term",
+      "algebra.functions"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M026",
+        "relation_type": "related_to",
+        "description": "Confusion between variables and domain objects."
+      }
+    ]
+  },
+  {
+    "id": "M038",
+    "name": "Overlooking alternating polarity in dual series",
+    "topic": "number_series",
+    "subtopic": "interleaved_series",
+    "description": "Student attempts to find a single monolithic relation between adjacent terms in an alternating or interleaved series.",
+    "common_error_pattern": "Applies rule across all indices when the sequence consists of two independent sub-series at even/odd indices.",
+    "example": {
+      "problem_statement": "Find the next term: 4, 20, 7, 17, 10, 14, 13, ...",
+      "correct_answer": "11 (Even positions decrease by 3: 20, 17, 14, 11; Odd positions increase by 3: 4, 7, 10, 13)",
+      "student_answer": "16",
+      "explanation_of_flaw": "Assumed an alternating +/- difference from the last single step (+3) and applied it indiscriminately.",
+      "sample_distractor": "16"
+    },
+    "diagnostic_strategy": "Use interleaved two-variable series and offer single-sequence difference extrapolations as options.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "series.interleaved",
+      "series.pattern_detection"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M035",
+        "relation_type": "related_to",
+        "description": "Shallow pattern evaluation."
+      }
+    ]
+  },
+  {
+    "id": "M039",
+    "name": "Ignoring second-order difference in quadratic sequences",
+    "topic": "number_series",
+    "subtopic": "quadratic_sequences",
+    "description": "Student assumes consecutive differences between terms must be constant, failing to compute the second difference.",
+    "common_error_pattern": "Reuses first difference d_n for d_{n+1} instead of adding common second difference delta.",
+    "example": {
+      "problem_statement": "Find the next number in: 1, 4, 9, 16, 25, ...",
+      "correct_answer": "36 (Differences are 3, 5, 7, 9, 11; next is 25 + 11 = 36)",
+      "student_answer": "34",
+      "explanation_of_flaw": "Reused the previous step difference (+9) instead of advancing the difference: 25 + 9 = 34.",
+      "sample_distractor": "34"
+    },
+    "diagnostic_strategy": "In square number or quadratic series, include T_n + (T_n - T_{n-1}) as a distractor.",
+    "severity": "medium",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "series.quadratic",
+      "series.differences"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M036",
+        "relation_type": "related_to",
+        "description": "Assuming zero change in first differences."
+      }
+    ]
+  },
+  {
+    "id": "M040",
+    "name": "Strict left-to-right evaluation ignoring operator precedence",
+    "topic": "basic_arithmetic",
+    "subtopic": "order_of_operations",
+    "description": "Student evaluates arithmetic expressions strictly from left to right, ignoring precedence rules (PEMDAS / BODMAS) that multiplication/division precede addition/subtraction.",
+    "common_error_pattern": "Evaluates a + b * c as (a + b) * c.",
+    "example": {
+      "problem_statement": "Evaluate: 5 + 3 * 2",
+      "correct_answer": "11 (5 + 6 = 11)",
+      "student_answer": "16",
+      "explanation_of_flaw": "Evaluated left-to-right: 5 + 3 = 8, then 8 * 2 = 16.",
+      "sample_distractor": "16"
+    },
+    "diagnostic_strategy": "Design expressions where addition precedes multiplication without parentheses.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "arithmetic.order_of_operations",
+      "arithmetic.pemdas"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M027",
+        "relation_type": "related_to",
+        "description": "Precedence order failure with signs and powers."
+      }
+    ]
+  },
+  {
+    "id": "M041",
+    "name": "Subtraction commutativity error",
+    "topic": "basic_arithmetic",
+    "subtopic": "negative_numbers",
+    "description": "Student treats subtraction as commutative, calculating a - b as b - a when a < b to avoid negative numbers.",
+    "common_error_pattern": "Evaluates a - b as |a - b| (e.g. 4 - 9 = 5).",
+    "example": {
+      "problem_statement": "Evaluate: 4 - 10",
+      "correct_answer": "-6",
+      "student_answer": "6",
+      "explanation_of_flaw": "Reversed the operands to subtract smaller from larger (10 - 4 = 6), avoiding negative result.",
+      "sample_distractor": "6"
+    },
+    "diagnostic_strategy": "Ask for basic a - b where a < b, providing |a - b| as a primary choice.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "arithmetic.integers",
+      "arithmetic.subtraction"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M045",
+        "relation_type": "special_case_of",
+        "description": "Column subtraction error is this same misconception applied digit-by-digit."
+      }
+    ]
+  },
+  {
+    "id": "M042",
+    "name": "Division by zero evaluated as zero or identity",
+    "topic": "basic_arithmetic",
+    "subtopic": "division_properties",
+    "description": "Student claims x / 0 is equal to 0, 1, or x, failing to recognize that division by zero is undefined.",
+    "common_error_pattern": "Evaluates x / 0 = 0 or x / 0 = x.",
+    "example": {
+      "problem_statement": "Evaluate: 7 \u00f7 0",
+      "correct_answer": "Undefined",
+      "student_answer": "0",
+      "explanation_of_flaw": "Confuses 0 \u00f7 7 = 0 with 7 \u00f7 0, or assumes dividing by nothing leaves 0.",
+      "sample_distractor": "0"
+    },
+    "diagnostic_strategy": "Ask students to evaluate x / 0, providing 0 and x alongside 'Undefined'.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "arithmetic.division_by_zero",
+      "arithmetic.undefined_expressions"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M012",
+        "relation_type": "related_to",
+        "description": "Fundamental properties of division and reciprocals."
+      }
+    ]
+  },
+  {
+    "id": "M043",
+    "name": "Decimal length heuristic in number comparison",
+    "topic": "basic_arithmetic",
+    "subtopic": "decimals",
+    "description": "Student evaluates decimal magnitude by the number of digits in the fractional part, treating the decimal portion as a standalone integer.",
+    "common_error_pattern": "Believes 0.125 > 0.5 because 125 > 5.",
+    "example": {
+      "problem_statement": "Which number is greater: 0.4 or 0.175?",
+      "correct_answer": "0.4 (0.400 > 0.175)",
+      "student_answer": "0.175",
+      "explanation_of_flaw": "Judged 175 to be greater than 4, ignoring place value in decimal representations.",
+      "sample_distractor": "0.175"
+    },
+    "diagnostic_strategy": "Ask students to compare decimals where the shorter decimal has a larger tenth digit.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "arithmetic.decimals",
+      "arithmetic.place_value"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M014",
+        "relation_type": "analogous_to",
+        "description": "Applying whole number heuristics to non-integer representations."
+      }
+    ]
+  },
+  {
+    "id": "M044",
+    "name": "Universal magnification misconception (multiplication always enlarges)",
+    "topic": "basic_arithmetic",
+    "subtopic": "multiplication_and_division",
+    "description": "Student believes that multiplication always yields a larger product and division always yields a smaller quotient, failing when operating with numbers between 0 and 1.",
+    "common_error_pattern": "Concludes a * b > a even when 0 < b < 1.",
+    "example": {
+      "problem_statement": "What happens to a positive number N when it is multiplied by 0.5?",
+      "correct_answer": "It decreases by half (N * 0.5 = N / 2 < N)",
+      "student_answer": "It increases (because multiplication makes numbers larger)",
+      "explanation_of_flaw": "Overgeneralized whole-number multiplication intuition to fractions and decimals in the range (0, 1).",
+      "sample_distractor": "It becomes larger than N"
+    },
+    "diagnostic_strategy": "Ask students whether multiplying a positive quantity by 0.75 increases or decreases the quantity.",
+    "severity": "high",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "arithmetic.multiplication",
+      "arithmetic.fraction_scaling"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M014",
+        "relation_type": "related_to",
+        "description": "Overgeneralization of whole-number arithmetic rules."
+      }
+    ]
+  },
+  {
+    "id": "M045",
+    "name": "Smaller-from-larger digit subtraction error (Borrowing omission)",
+    "topic": "basic_arithmetic",
+    "subtopic": "multi_digit_subtraction",
+    "description": "When executing vertical subtraction, student always subtracts the smaller digit from the larger digit regardless of whether it is in the minuend or subtrahend.",
+    "common_error_pattern": "In computing 52 - 27, computes units as 7 - 2 = 5 and tens as 5 - 2 = 3 to get 35.",
+    "example": {
+      "problem_statement": "Calculate: 63 - 28",
+      "correct_answer": "35 (Regroup tens: 50 + 13 - 28 = 35)",
+      "student_answer": "45",
+      "explanation_of_flaw": "Subtracted smaller from larger in units (8 - 3 = 5) and tens (6 - 2 = 4) without regrouping/borrowing.",
+      "sample_distractor": "45"
+    },
+    "diagnostic_strategy": "Provide multi-digit subtraction requiring borrowing in the units column, offering the unregrouped subtraction result.",
+    "severity": "foundational",
+    "source": "curated_mathematical",
+    "associated_concepts": [
+      "arithmetic.subtraction",
+      "arithmetic.regrouping"
+    ],
+    "external_mappings": {
+      "eedi_compatible": true
+    },
+    "related_misconceptions": [
+      {
+        "target_id": "M041",
+        "relation_type": "special_case_of",
+        "description": "Applying commutativity error to individual column digits."
+      }
+    ]
+  },
+  {
+    "id": "M046",
+    "name": "Custom error heuristic in linear equations",
+    "topic": "linear_equations",
+    "subtopic": "learner_reasoning_flaw",
+    "description": "Student reasoned: 'I added 10 to 30 to get 40, then divided by 2', exhibiting an alternative flawed mental model on problem: 'Solve 2x + 10 = 30'.",
+    "common_error_pattern": "Computes 'x = 20' due to non-standard heuristic.",
+    "example": {
+      "problem_statement": "Solve 2x + 10 = 30",
+      "correct_answer": "x = 10",
+      "student_answer": "x = 20",
+      "explanation_of_flaw": "I added 10 to 30 to get 40, then divided by 2",
+      "sample_distractor": "x = 20"
+    },
+    "diagnostic_strategy": "Offer 'x = 20' as a diagnostic choice to isolate this specific heuristic.",
+    "severity": "medium",
+    "source": "empirical_observation",
+    "associated_concepts": [
+      "linear_equations.custom_heuristic"
+    ],
+    "external_mappings": {},
+    "related_misconceptions": [
+      {
+        "target_id": "M017",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M017"
+      },
+      {
+        "target_id": "M018",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M018"
+      }
+    ]
+  },
+  {
+    "id": "M047",
+    "name": "Custom error heuristic in percentages",
+    "topic": "percentages",
+    "subtopic": "learner_reasoning_flaw",
+    "description": "Student reasoned: '25 percent of 200 is 50 and add it to 200\n', exhibiting an alternative flawed mental model on problem: 'A store increases the price of a \u20b9200 jacket by 25%. What is the new price of the jacket?'.",
+    "common_error_pattern": "Computes '\u20b9250' due to non-standard heuristic.",
+    "example": {
+      "problem_statement": "A store increases the price of a \u20b9200 jacket by 25%. What is the new price of the jacket?",
+      "correct_answer": "\u20b9250",
+      "student_answer": "\u20b9250",
+      "explanation_of_flaw": "25 percent of 200 is 50 and add it to 200\n",
+      "sample_distractor": "\u20b9250"
+    },
+    "diagnostic_strategy": "Offer '\u20b9250' as a diagnostic choice to isolate this specific heuristic.",
+    "severity": "medium",
+    "source": "empirical_observation",
+    "associated_concepts": [
+      "percentages.custom_heuristic"
+    ],
+    "external_mappings": {},
+    "related_misconceptions": [
+      {
+        "target_id": "M001",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M001"
+      },
+      {
+        "target_id": "M002",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M002"
+      }
+    ]
+  },
+  {
+    "id": "M048",
+    "name": "Custom error heuristic in algebra",
+    "topic": "algebra",
+    "subtopic": "learner_reasoning_flaw",
+    "description": "Student reasoned: 'i multiplied x+5 with 2', exhibiting an alternative flawed mental model on problem: 'Expand and simplify: (x + 5)\u00b2'.",
+    "common_error_pattern": "Computes '2x + 10' due to non-standard heuristic.",
+    "example": {
+      "problem_statement": "Expand and simplify: (x + 5)\u00b2",
+      "correct_answer": "x\u00b2 + 10x + 25",
+      "student_answer": "2x + 10",
+      "explanation_of_flaw": "i multiplied x+5 with 2",
+      "sample_distractor": "2x + 10"
+    },
+    "diagnostic_strategy": "Offer '2x + 10' as a diagnostic choice to isolate this specific heuristic.",
+    "severity": "medium",
+    "source": "empirical_observation",
+    "associated_concepts": [
+      "algebra.custom_heuristic"
+    ],
+    "external_mappings": {},
+    "related_misconceptions": [
+      {
+        "target_id": "M023",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M023"
+      },
+      {
+        "target_id": "M024",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M024"
+      }
+    ]
+  },
+  {
+    "id": "M049",
+    "name": "Custom error heuristic in linear equations",
+    "topic": "linear_equations",
+    "subtopic": "learner_reasoning_flaw",
+    "description": "Student reasoned: 'i divided equation by 3 then subtracted by 2', exhibiting an alternative flawed mental model on problem: 'Solve for x: 3(x + 2) = 18'.",
+    "common_error_pattern": "Computes 'x = 4' due to non-standard heuristic.",
+    "example": {
+      "problem_statement": "Solve for x: 3(x + 2) = 18",
+      "correct_answer": "x = 4",
+      "student_answer": "x = 4",
+      "explanation_of_flaw": "i divided equation by 3 then subtracted by 2",
+      "sample_distractor": "x = 4"
+    },
+    "diagnostic_strategy": "Offer 'x = 4' as a diagnostic choice to isolate this specific heuristic.",
+    "severity": "medium",
+    "source": "empirical_observation",
+    "associated_concepts": [
+      "linear_equations.custom_heuristic"
+    ],
+    "external_mappings": {},
+    "related_misconceptions": [
+      {
+        "target_id": "M017",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M017"
+      },
+      {
+        "target_id": "M018",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M018"
+      }
+    ]
+  },
+  {
+    "id": "M050",
+    "name": "Custom error heuristic in ratios and proportions",
+    "topic": "ratios_and_proportions",
+    "subtopic": "learner_reasoning_flaw",
+    "description": "Student reasoned: '\u20b966.67', exhibiting an alternative flawed mental model on problem: 'Divide \u20b9100 between Alice and Bob in the ratio 2 : 3. How much does Alice receive?'.",
+    "common_error_pattern": "Computes '\u20b966.67' due to non-standard heuristic.",
+    "example": {
+      "problem_statement": "Divide \u20b9100 between Alice and Bob in the ratio 2 : 3. How much does Alice receive?",
+      "correct_answer": "\u20b940",
+      "student_answer": "\u20b966.67",
+      "explanation_of_flaw": "Procedural misunderstanding.",
+      "sample_distractor": "\u20b966.67"
+    },
+    "diagnostic_strategy": "Offer '\u20b966.67' as a diagnostic choice to isolate this specific heuristic.",
+    "severity": "medium",
+    "source": "empirical_observation",
+    "associated_concepts": [
+      "ratios_and_proportions.custom_heuristic"
+    ],
+    "external_mappings": {},
+    "related_misconceptions": [
+      {
+        "target_id": "M006",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M006"
+      },
+      {
+        "target_id": "M007",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M007"
+      }
+    ]
+  },
+  {
+    "id": "M051",
+    "name": "Custom error heuristic in basic arithmetic",
+    "topic": "basic_arithmetic",
+    "subtopic": "learner_reasoning_flaw",
+    "description": "Student reasoned: '24', exhibiting an alternative flawed mental model on problem: 'Evaluate the expression: 6 + 2 \u00d7 3'.",
+    "common_error_pattern": "Computes '24' due to non-standard heuristic.",
+    "example": {
+      "problem_statement": "Evaluate the expression: 6 + 2 \u00d7 3",
+      "correct_answer": "12",
+      "student_answer": "24",
+      "explanation_of_flaw": "Procedural misunderstanding.",
+      "sample_distractor": "24"
+    },
+    "diagnostic_strategy": "Offer '24' as a diagnostic choice to isolate this specific heuristic.",
+    "severity": "medium",
+    "source": "empirical_observation",
+    "associated_concepts": [
+      "basic_arithmetic.custom_heuristic"
+    ],
+    "external_mappings": {},
+    "related_misconceptions": [
+      {
+        "target_id": "M040",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M040"
+      },
+      {
+        "target_id": "M041",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M041"
+      }
+    ]
+  },
+  {
+    "id": "M052",
+    "name": "Custom error heuristic in percentages",
+    "topic": "percentages",
+    "subtopic": "learner_reasoning_flaw",
+    "description": "Student reasoned: '1/64 (Less than 2%)', exhibiting an alternative flawed mental model on problem: 'A fair coin is flipped 5 times and lands on Heads every single time. What is the probability that the 6th flip lands on Tails?'.",
+    "common_error_pattern": "Computes '1/64 (Less than 2%)' due to non-standard heuristic.",
+    "example": {
+      "problem_statement": "A fair coin is flipped 5 times and lands on Heads every single time. What is the probability that the 6th flip lands on Tails?",
+      "correct_answer": "1/2 (50%)",
+      "student_answer": "1/64 (Less than 2%)",
+      "explanation_of_flaw": "Procedural misunderstanding.",
+      "sample_distractor": "1/64 (Less than 2%)"
+    },
+    "diagnostic_strategy": "Offer '1/64 (Less than 2%)' as a diagnostic choice to isolate this specific heuristic.",
+    "severity": "medium",
+    "source": "empirical_observation",
+    "associated_concepts": [
+      "percentages.custom_heuristic"
+    ],
+    "external_mappings": {},
+    "related_misconceptions": [
+      {
+        "target_id": "M001",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M001"
+      },
+      {
+        "target_id": "M002",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M002"
+      }
+    ]
+  },
+  {
+    "id": "M053",
+    "name": "Custom error heuristic in basic arithmetic",
+    "topic": "basic_arithmetic",
+    "subtopic": "learner_reasoning_flaw",
+    "description": "Student reasoned: '3^2 is 9', exhibiting an alternative flawed mental model on problem: 'Evaluate: -3\u00b2'.",
+    "common_error_pattern": "Computes '+9' due to non-standard heuristic.",
+    "example": {
+      "problem_statement": "Evaluate: -3\u00b2",
+      "correct_answer": "-9",
+      "student_answer": "+9",
+      "explanation_of_flaw": "3^2 is 9",
+      "sample_distractor": "+9"
+    },
+    "diagnostic_strategy": "Offer '+9' as a diagnostic choice to isolate this specific heuristic.",
+    "severity": "medium",
+    "source": "empirical_observation",
+    "associated_concepts": [
+      "basic_arithmetic.custom_heuristic"
+    ],
+    "external_mappings": {},
+    "related_misconceptions": [
+      {
+        "target_id": "M040",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M040"
+      },
+      {
+        "target_id": "M041",
+        "relation_type": "related_to",
+        "description": "Shares underlying conceptual domain with M041"
+      }
+    ]
+  }
+]

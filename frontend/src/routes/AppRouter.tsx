@@ -18,6 +18,8 @@ import SignupPage from '../pages/auth/SignupPage'
 import HomePage from '../pages/shared/HomePage'
 import AssistantPage from '../pages/shared/AssistantPage'
 import LibraryPage from '../pages/shared/LibraryPage'
+import MisconceptionsPage from '../pages/shared/MisconceptionsPage'
+import DiagnosticQuizPage from '../pages/shared/DiagnosticQuizPage'
 
 // Admin pages
 import AdminDashboard from '../pages/admin/DashboardPage'
@@ -40,8 +42,10 @@ const router = createBrowserRouter(
       <Route element={<ProtectedRoute allowedRoles={['student']} />}>
         <Route path="student" element={<AppLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="quiz" element={<DiagnosticQuizPage />} />
           <Route path="assistant" element={<AssistantPage />} />
           <Route path="library" element={<LibraryPage />} />
+          <Route path="misconceptions" element={<MisconceptionsPage />} />
         </Route>
       </Route>
 
@@ -49,8 +53,10 @@ const router = createBrowserRouter(
       <Route element={<ProtectedRoute allowedRoles={['teacher']} />}>
         <Route path="teacher" element={<AppLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="quiz" element={<DiagnosticQuizPage />} />
           <Route path="assistant" element={<AssistantPage />} />
           <Route path="library" element={<LibraryPage />} />
+          <Route path="misconceptions" element={<MisconceptionsPage />} />
         </Route>
       </Route>
 
@@ -58,8 +64,10 @@ const router = createBrowserRouter(
       <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
         <Route path="admin" element={<AppLayout />}>
           <Route index element={<AdminDashboard />} />
+          <Route path="quiz" element={<DiagnosticQuizPage />} />
           <Route path="assistant" element={<AssistantPage />} />
           <Route path="library" element={<LibraryPage />} />
+          <Route path="misconceptions" element={<MisconceptionsPage />} />
           <Route path="users" element={<UserManagementPage />} />
           <Route path="notifications" element={<NotificationStatusPage />} />
         </Route>

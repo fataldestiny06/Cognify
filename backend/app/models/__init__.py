@@ -6,6 +6,10 @@ All models must be imported here so Alembic picks them up during `revision --aut
 from app.core.database import Base
 from app.models.chat import ChatMessage, ChatSession, ChatType, MessageRole
 from app.models.content import Document, DocumentChunk, DocumentStatus
+from app.models.misconception import (
+    MisconceptionEvidenceRecord,
+    StudentMisconception,
+)
 from app.models.notification import (
     NotificationDelivery,
     NotificationStatus,
@@ -33,4 +37,8 @@ __all__ = [
     "NotificationDelivery",
     "NotificationType",
     "NotificationStatus",
+    # Misconceptions
+    "StudentMisconception",
+    "MisconceptionEvidenceRecord",
 ]
+

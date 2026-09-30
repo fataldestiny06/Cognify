@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     supabase_storage_bucket: str = "cognify-documents"
 
     # ── AI/ML services ──
+    gemini_api_key: str = "AIzaSyAdy-Srf5RcMjmvYrOg_ncCgdoidfnGL9s"
     anthropic_api_key: str = ""
     anthropic_model_dev: str = "claude-haiku-4-5-20251001"
     anthropic_model_prod: str = "claude-opus-4-6"
